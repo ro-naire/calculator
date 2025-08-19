@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        background:white;
+        min-height:100vh;
+        margin:0;
+    }
+    .calculator{
+        border:2px solid rgb(23, 58, 74);
+        border-radius:10px;
+        background:rgb(196, 143, 78);
+        box-shadow:2px 2px 8px #494141;
+        /* display:flex;
+        flex-direction:column; */
+        align-items: center;
+        padding:20px;
+        text-align: center;
+        width:300px;
+    }
+    .calculator input{
+        margin:5px;
+        font-size:medium;
+        border:2px solid rgb(24, 46, 66);
+         /* display:flex;
+        flex-direction:column; */
+        border-radius: 1px;
+    }
+    .calculator button{
+        margin:5px;
+        font-size:medium;
+        border:2px solid #402929;
+        background-color: #604911;
+        color:white;
+        cursor:pointer;
+
+        padding:10px;
+        width:60px;
+        
+    }
+    .in{
+        
+        border:2px solid black;
+        border-radius:5px;
+        background:bisque;
+        align-items:center;
+        padding:5px;
+        box-shadow: 2px 2px 5px black;
+        width:200px;
+        text-align:center;
+        /* justify-content: center; */
+        margin:0 auto;
+        height:50px
+}
+.in input{
+    /* background:none; */
+    align-items:center;
+    padding:5px;
+    width:100px;
+    background-color: #82641a;
+        color:white;
+        
+}
+.out input{
+    background-color:#82641a;
+    color:white;
+    align-items:center;
+    padding:5px;
+      box-shadow: 2px 2px 5px black;
+}
+.para {
+    /* display:flex; */
+    border:2px solid black;
+        border-radius:5px;
+        /* align-items:center; */
+        background:rgb(196, 143, 78);
+        box-shadow:2px 2px 8px #494141;
+        
+        padding:20px;
+        /* text-align: center; */
+        margin:0 auto;
+        width:200px
+}
+.heading{
+    
+    color:saddlebrown;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+</style>
+<body>
+    <div class="heading">
+        <h1>Simple Calculator</h1>
+    </div>
+</br>
+    <div class="calculator">
+        <div class = "in">
+            <input type="number" id="num1" placeholder="0" style="width: 35px;"/>
+    <input type="number" id="num2" placeholder="0" style="width: 35px;"/>
+        </div>
+   
+    <br/><br/>
+    <div class="para">
+       <button onclick="add()">Add</button>
+    <button onclick="sub()">Sub</button>
+    <br/><br/>
+    <button onclick="mul()">Mul</button>
+    <button onclick="div()">Div</button>
+    <br/><br/>
+    <button onClick="mod()">Mod</button>
+    <button onClick="pow()">Pow</button>
+    </div>
+    <br/><br/>
+
+    <div class="out">
+           <input type="text" id="result" placeholder="OUTPUT" style="width:90px;"/>
+    </div>
+    
+
+</div>
+</body>
+<script>
+    const num1 = document.getElementById("num1");
+    const num2  = document.getElementById("num2");
+    function add(){
+        const result = parseFloat(num1.value) + parseFloat(num2.value);
+        document.getElementById("result").value = result;
+    }
+    function sub()
+    {
+        const result = parseFloat(num1.value) - parseFloat(num2.value);
+        document.getElementById("result").value = result;
+    }
+    function mul()
+    {
+        const result = parseFloat(num1.value) * parseFloat(num2.value);
+        document.getElementById("result").value = result;
+    }
+    function div()
+    {
+        const result = parseFloat(num1.value) / parseFloat(num2.value);
+        const decimal = result-Math.floor(result);
+    //     if(decimal>0.5)
+    //          document.getElementById("result").value = Math.ceil(result);
+    //     else if(decimal <0.5)
+    // {
+    //     document.getElementById("result").value = Math.floor(result);
+        
+    // }
+    // else{
+    //         document.getElementById("result").value = result.toFixed(2);
+    //     }
+    document.getElementById("result").value = result.toFixed(2);
+    
+    }
+    function mod()
+    {
+        const result = parseFloat(num1.value) % parseFloat(num2.value);
+        document.getElementById("result").value = result;
+    }
+    function pow()
+    {
+        const result = Math.pow(parseFloat(num1.value),parseFloat(num2.value));
+        document.getElementById("result").value = result;
+    }
+</script>
+</html>
